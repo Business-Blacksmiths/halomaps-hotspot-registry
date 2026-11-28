@@ -1,0 +1,18 @@
+# Weekly version updates. Minor+patch go into one PR and majors into another,
+# so this opens at most two PRs a week.
+# Only github-actions is covered: the repo has no package manifests.
+# validate.py and .claude/skills/hotspot-registry/scripts/trial.py import only
+# the standard library (on purpose, so contributors install nothing), so there
+# is no pip ecosystem for Dependabot to update.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      github-actions-minor-patch:
+        update-types: [minor, patch]
+      github-actions-major:
+        update-types: [major]
